@@ -1,1 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>課程作業與期末試題統整（手機版）</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      padding-bottom: 4.5rem;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 1.35rem 1rem 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.28rem;
+      line-height: 1.35;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.84rem;
+    }
+    /* 手機橫向滑動導覽列 */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      flex-shrink: 0;
+    }
+    nav a:active { background: #dbeafe; }
 
+    main {
+      width: 100%;
+      max-width: 760px;
+      margin: 0.75rem auto;
+      padding: 0 0.65rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 0.9rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.45rem;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+    h3 {
+      color: var(--accent);
+      margin: 1.35rem 0 0.6rem;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h4 {
+      margin: 0 0 0.5rem;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+    .note {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+    }
+    /* 手機友善卡片式列表（取代窄螢幕難讀表格） */
+    .stakeholder-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      background: #f8fafc;
+    }
+    .stakeholder-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+    .stakeholder-row {
+      margin-bottom: 0.45rem;
+      font-size: 0.88rem;
+    }
+    .stakeholder-label {
+      display: inline-block;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      margin-right: 0.35rem;
+    }
+
+    /* 圖表容器：可橫滑 + 點擊放大 */
+    .diagram-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin: 0.5rem 0 1rem;
+      overflow: hidden;
+    }
+    .diagram-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .zoom-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .diagram-box {
+      padding: 0.75rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+    }
+    .mermaid svg {
+      max-width: none !important;
+      height: auto;
+    }
+
+    /* 折疊面板（讓手機滑動不冗長） */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+      background: #fcfdff;
+      overflow: hidden;
+    }
+    summary {
+      padding: 0.75rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #1e293b;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "展開 ▼";
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    details[open] summary::after {
+      content: "收合 ▲";
+    }
+    .details-body {
+      padding: 0.75rem 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    ol, ul {
+      padding-left: 1.25rem;
+      margin: 0.35rem 0;
+    }
+    li { margin-bottom: 0.4rem; font-size: 0.9rem; }
+
+    /* 全螢幕圖表檢視 Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.88);
+      flex-direction: column;
+    }
+    .modal.active { display: flex; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .modal-close {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .modal-body {
+      flex: 1;
+      overflow: auto;
+      background: #fff;
+      padding: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-body svg {
+      min-width: 680px;
+      height: auto;
+    }
+
+    /* 懸浮回到頂部按鈕 */
+    .back-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35);
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <h1>課程作業與期末試題完整統整</h1>
+    <p>行動閱讀最佳化版｜支援圖表橫向滑動與全螢幕放大檢視</p>
+  </header>
+
+  <nav>
+    <a href="#sec-a">a. 利害關係人</a>
+    <a href="#sec-b">b. 使用案例(6)</a>
+    <a href="#sec-c">c. 系統循序圖(6)</a>
+    <a href="#sec-d">d. 初步類別圖</a>
+    <a href="#sec-e">e. 設計循序圖(6)</a>
+    <a href="#sec-f">f. 設計類別圖</a>
+    <a href="#part2">POM 期末試題</a>
+  </nav>
+
+  <main>
+    <!-- PART 1 -->
+    <section id="part1">
+      <h2>Part 1：KioKe 共乘系統分析與設計（a.～f.）</h2>
+      <div class="note">
+        <strong>繳交提醒：</strong>2027/01/05 中午 12:00 前上傳至 Moodle 第 18 週作業專區。需保留生成式 AI 截圖並符合「媒合前隱藏個資、先以 Email 聯繫、媒合後釋出個資」規則。
+      </div>
+
+      <h3 id="sec-a">a. 利害關係人目標與系統事件表</h3>
+
+      <div class="stakeholder-card">
+        <div class="stakeholder-title">1. 駕駛</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">目標</span>找到合適的乘客共同上班，降低通勤成本與車輛使用</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">系統事件</span>1. 註冊平日上班地點<br/>2. 登錄可提供空位數與基本聯絡資訊<br/>3. 開放共乘（新增／查詢／修改／刪除）</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">新增功能</span>帳號與 Email 重複檢核、開放日期重複防呆、媒合前自動遮罩個資</div>
+      </div>
+
+      <div class="stakeholder-card">
+        <div class="stakeholder-title">2. 乘客</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">目標</span>找到合適的駕駛搭乘，改善上班通勤不便</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">系統事件</span>1. 註冊平日上班地點與出發地點<br/>2. 登錄搭乘需求與基本聯絡資訊<br/>3. 需求共乘（新增／查詢／修改／刪除）</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">新增功能</span>起訖點與通勤路線設定、需求日期重複防呆、媒合前僅提供匿名 Email 管道</div>
+      </div>
+
+      <div class="stakeholder-card">
+        <div class="stakeholder-title">3. KioKe 共乘平台</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">目標</span>自動媒合合適的駕駛與乘客，達成「用更少的車載更多的人」</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">系統事件</span>1. 讀取駕駛開放與乘客需求資料<br/>2. 比對目的地、通勤路段、日期與空位數<br/>3. 產生媒合結果與明細並扣減空位</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">新增功能</span>事件驅動自動媒合排程、多條件比對（同大樓／沿線／座位）、成功後自動觸發通知</div>
+      </div>
+
+      <div class="stakeholder-card">
+        <div class="stakeholder-title">4. 駕駛與乘客（通知對象）</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">目標</span>在媒合成功後取得對方資訊並聯繫後續共乘事宜</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">系統事件</span>1. 接收系統媒合成功 Email 通知<br/>2. 取得雙方解鎖後的聯絡資訊<br/>3. 聯繫確認共乘細節</div>
+        <div class="stakeholder-row"><span class="stakeholder-label">新增功能</span>媒合成功個資權限解鎖、Email 自動發信與發送紀錄留存</div>
+      </div>
+
+      <h3 id="sec-b">b. 使用案例圖與 6 個使用案例敘述</h3>
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <span>← 左右滑動查看完整圖表 →</span>
+          <button class="zoom-btn" onclick="openModal(this)">全螢幕放大</button>
+        </div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+  D[駕駛] --> UC1(駕駛註冊登記)
+  D --> UC2(駕駛開放共乘)
+  P[乘客] --> UC3(乘客註冊登記)
+  P --> UC4(乘客需求共乘)
+  UC2 -.->|include| UC1
+  UC4 -.->|include| UC3
+  UC2 --> UC5(系統自動媒合)
+  UC4 --> UC5
+  UC5 -.->|extend 媒合成功| UC6(系統通知)
+  UC6 --> D
+  UC6 --> P
+          </div>
+        </div>
+      </div>
+
+      <details open>
+        <summary>1. 駕駛註冊登記（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>駕駛進入註冊登記頁面並點選新增。</li>
+            <li>系統開啟駕駛註冊表單。</li>
+            <li>駕駛輸入基本資料、平日上班地點、預設空位數與聯絡 Email。</li>
+            <li>系統檢核 Email 格式與帳號是否重複，通過後寫入資料庫並顯示註冊完成（個資預設隱藏）。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. 駕駛開放共乘（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>駕駛進入開放共乘作業並點選新增（另支援依開放日期查詢、修改、刪除）。</li>
+            <li>系統開啟新增開放共乘畫面。</li>
+            <li>駕駛輸入開放日期、出發地點、平日上班地點、空位數量與聯絡 Email。</li>
+            <li>系統檢核欄位格式與是否重複開放日期，確認後存入資料庫並觸發自動媒合。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. 乘客註冊登記（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>乘客進入註冊登記頁面並點選新增。</li>
+            <li>系統開啟乘客註冊表單。</li>
+            <li>乘客輸入基本資料、平日上班地點、出發地點與聯絡 Email。</li>
+            <li>系統檢核格式與帳號是否重複，通過後存入資料庫並顯示註冊完成（個資預設隱藏）。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. 乘客需求共乘（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>乘客進入需求共乘作業並點選新增（另支援依需求日期查詢、修改、刪除）。</li>
+            <li>系統開啟新增需求共乘畫面。</li>
+            <li>乘客輸入搭乘日期、出發地點、平日上班地點、需求座位數與聯絡 Email。</li>
+            <li>系統檢核重複日期與欄位格式，確認後存入資料庫並觸發自動媒合。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>5. 系統自動媒合（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>當駕駛完成開放共乘或乘客完成需求共乘時，觸發系統自動媒合。</li>
+            <li>系統讀取同日期的開放共乘資料與需求共乘資料。</li>
+            <li>比對出發地點／通勤沿線、上班目的地、時間與空位數（媒合過程中雙方個資維持隱藏）。</li>
+            <li>比對符合時建立媒合與媒合明細資料並寫入資料庫，扣減剩餘空位數。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>6. 系統通知（使用案例敘述）</summary>
+        <div class="details-body">
+          <ol>
+            <li>系統偵測到新的媒合成功紀錄，啟動系統通知作業。</li>
+            <li>系統讀取該筆媒合對應的駕駛與乘客基本聯絡資訊。</li>
+            <li>系統解除雙方個資隱藏限制，整理對方聯絡資訊與共乘時間地點。</li>
+            <li>透過 Email 分別寄送通知給駕駛與乘客，並記錄通知發送狀態。</li>
+          </ol>
+        </div>
+      </details>
+
+      <h3 id="sec-c">c. 系統循序圖（6 張）</h3>
+
+      <details open>
+        <summary>c-1. 駕駛註冊登記 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor D as 駕駛
+  participant S as KioKe系統
+  D->>S: inputDriverReg(name, email, workLocation)
+  S->>S: checkDriverDuplicate(email)
+  S-->>D: 顯示格式與重複檢核通過
+  D->>S: saveDriver(driverData)
+  S-->>D: regSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>c-2. 駕駛開放共乘 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor D as 駕駛
+  participant S as KioKe系統
+  D->>S: inputShare(date, workLocation, seats, email)
+  S->>S: checkShare(newShare)
+  S-->>D: 顯示檢核結果
+  D->>S: saveShare(newShare)
+  S-->>D: saveSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>c-3. 乘客註冊登記 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor P as 乘客
+  participant S as KioKe系統
+  P->>S: inputPassengerReg(name, email, origin, workLocation)
+  S->>S: checkPassengerDuplicate(email)
+  S-->>P: 顯示檢核通過
+  P->>S: savePassenger(passengerData)
+  S-->>P: regSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>c-4. 乘客需求共乘 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor P as 乘客
+  participant S as KioKe系統
+  P->>S: inputRequest(date, origin, workLocation, seats)
+  S->>S: checkRequest(newRequest)
+  S-->>P: 顯示檢核通過
+  P->>S: saveRequest(newRequest)
+  S-->>P: saveSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>c-5. 系統自動媒合 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  participant S as KioKe系統
+  participant DB as 資料庫
+  S->>DB: queryOpenShares(date)
+  DB-->>S: shareList
+  S->>DB: queryRequests(date)
+  DB-->>S: requestList
+  S->>S: matchRouteAndSeats(shareList, requestList)
+  S->>DB: saveMatchResult(matchDetail)
+  DB-->>S: matchSaved
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>c-6. 系統通知 系統循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  participant S as KioKe系統
+  actor D as 駕駛
+  actor P as 乘客
+  S->>S: prepareMatchNotice(matchId)
+  S->>S: releaseContactInfo(matchId)
+  S-->>D: sendEmailNotice(乘客聯絡資訊與共乘細節)
+  S-->>P: sendEmailNotice(駕駛聯絡資訊與共乘細節)
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <h3 id="sec-d">d. 初步類別圖（含資料屬性）</h3>
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <span>← 左右滑動查看類別屬性 →</span>
+          <button class="zoom-btn" onclick="openModal(this)">全螢幕放大</button>
+        </div>
+        <div class="diagram-box">
+          <div class="mermaid">
+classDiagram
+  class 駕駛 {
+    +driverId
+    +name
+    +email
+    +workLocation
+    +defaultSeats
+  }
+  class 乘客 {
+    +passengerId
+    +name
+    +email
+    +workLocation
+    +originLocation
+  }
+  class 開放共乘 {
+    +shareId
+    +openDate
+    +originLocation
+    +workLocation
+    +seatsAvailable
+  }
+  class 需求共乘 {
+    +requestId
+    +requestDate
+    +originLocation
+    +workLocation
+    +seatsNeeded
+  }
+  class 媒合 {
+    +matchId
+    +matchDate
+    +status
+  }
+  class 媒合明細 {
+    +detailId
+    +rideDate
+    +pickupLocation
+    +dropoffLocation
+  }
+  class 通知作業 {
+    +notifyId
+    +emailSentAt
+    +contactReleased
+  }
+  駕駛 "1" --> "*" 開放共乘
+  乘客 "1" --> "*" 需求共乘
+  開放共乘 "*" --> "*" 媒合
+  需求共乘 "*" --> "*" 媒合
+  媒合 "1" --> "1..*" 媒合明細
+  媒合 "1" --> "1" 通知作業
+          </div>
+        </div>
+      </div>
+
+      <h3 id="sec-e">e. 設計循序圖（6 張）</h3>
+
+      <details open>
+        <summary>e-1. 駕駛註冊登記 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor D as 駕駛
+  participant V as 駕駛註冊畫面
+  participant C as 駕駛註冊控制
+  participant E as 駕駛
+  participant DB as 駕駛DB
+  D->>V: 開啟註冊並送出資料
+  V->>C: inputDriverReg(driverData)
+  C->>E: validate(driverData)
+  E-->>C: 檢核通過
+  C->>DB: saveDriver(driverData)
+  DB-->>C: ok
+  C-->>V: regSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>e-2. 駕駛開放共乘 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor D as 駕駛
+  participant V as 開放共乘畫面
+  participant C as 開放共乘控制
+  participant E as 開放共乘
+  participant DB as 開放共乘DB
+  D->>V: 開啟畫面並輸入資料
+  V->>C: inputShare(newShare)
+  C->>E: checkShare(newShare)
+  E-->>C: 檢核通過
+  C->>DB: saveShare(newShare)
+  DB-->>C: ok
+  C-->>V: saveSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>e-3. 乘客註冊登記 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor P as 乘客
+  participant V as 乘客註冊畫面
+  participant C as 乘客註冊控制
+  participant E as 乘客
+  participant DB as 乘客DB
+  P->>V: 開啟註冊並送出資料
+  V->>C: inputPassengerReg(passengerData)
+  C->>E: validate(passengerData)
+  E-->>C: 檢核通過
+  C->>DB: savePassenger(passengerData)
+  DB-->>C: ok
+  C-->>V: regSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>e-4. 乘客需求共乘 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  actor P as 乘客
+  participant V as 需求共乘畫面
+  participant C as 需求共乘控制
+  participant E as 需求共乘
+  participant DB as 需求共乘DB
+  P->>V: 開啟畫面並輸入需求
+  V->>C: inputRequest(newRequest)
+  C->>E: checkRequest(newRequest)
+  E-->>C: 檢核通過
+  C->>DB: saveRequest(newRequest)
+  DB-->>C: ok
+  C-->>V: saveSuccess
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>e-5. 系統自動媒合 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  participant MC as 媒合控制
+  participant SDB as 開放共乘DB
+  participant RDB as 需求共乘DB
+  participant M as 媒合
+  participant MDB as 媒合DB
+  MC->>SDB: getAvailableShares(date)
+  SDB-->>MC: shareList
+  MC->>RDB: getPendingRequests(date)
+  RDB-->>MC: requestList
+  MC->>M: evaluateMatch(shareList, requestList)
+  M-->>MC: matchedPairs
+  MC->>MDB: saveMatch(matchedPairs)
+  MDB-->>MC: ok
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>e-6. 系統通知 設計循序圖</summary>
+        <div class="details-body">
+          <div class="diagram-wrap">
+            <div class="diagram-toolbar"><span>可左右滑動</span><button class="zoom-btn" onclick="openModal(this)">放大</button></div>
+            <div class="diagram-box">
+              <div class="mermaid">
+sequenceDiagram
+  participant NC as 通知控制
+  participant MDB as 媒合DB
+  participant N as 通知作業
+  participant Mail as Email服務
+  actor D as 駕駛
+  actor P as 乘客
+  NC->>MDB: getMatchContact(matchId)
+  MDB-->>NC: driverAndPassengerInfo
+  NC->>N: unlockAndBuildNotice(driverAndPassengerInfo)
+  N-->>NC: noticeContent
+  NC->>Mail: sendEmail(driverEmail, noticeContent)
+  Mail-->>D: 送達媒合成功信件
+  NC->>Mail: sendEmail(passengerEmail, noticeContent)
+  Mail-->>P: 送達媒合成功信件
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <h3 id="sec-f">f. 設計類別圖（含資料、程式及方向性關係）</h3>
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <span>← 左右滑動查看完整類別 →</span>
+          <button class="zoom-btn" onclick="openModal(this)">全螢幕放大</button>
+        </div>
+        <div class="diagram-box">
+          <div class="mermaid">
+classDiagram
+  direction TB
+  class 註冊畫面 {
+    +renderRegForm()
+    +showRegResult()
+  }
+  class 註冊控制 {
+    +inputDriverReg()
+    +inputPassengerReg()
+    +validateDuplicate()
+  }
+  class 開放共乘畫面 {
+    +renderShareForm()
+    +showShareResult()
+  }
+  class 開放共乘控制 {
+    +inputShare()
+    +checkShare()
+    +saveShare()
+  }
+  class 需求共乘畫面 {
+    +renderRequestForm()
+    +showRequestResult()
+  }
+  class 需求共乘控制 {
+    +inputRequest()
+    +checkRequest()
+    +saveRequest()
+  }
+  class 媒合控制 {
+    +runAutoMatch()
+    +evaluateRouteAndSeats()
+    +createMatchDetail()
+  }
+  class 通知控制 {
+    +unlockContactInfo()
+    +sendMatchEmail()
+  }
+  class 會員與共乘DB {
+    +saveDriver()
+    +savePassenger()
+    +saveShare()
+    +saveRequest()
+    +queryByDate()
+  }
+  class 媒合與通知DB {
+    +matchId
+    +status
+    +contactReleased
+    +saveMatch()
+    +updateNoticeStatus()
+  }
+  註冊畫面 --> 註冊控制
+  註冊控制 --> 會員與共乘DB
+  開放共乘畫面 --> 開放共乘控制
+  開放共乘控制 --> 會員與共乘DB
+  需求共乘畫面 --> 需求共乘控制
+  需求共乘控制 --> 會員與共乘DB
+  會員與共乘DB --> 媒合控制
+  媒合控制 --> 媒合與通知DB
+  媒合與通知DB --> 通知控制
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section id="part2">
+      <h2>Part 2：生產與作業管理（POM）期末試題詳解</h2>
+
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <span>← 左右滑動查看心智圖 →</span>
+          <button class="zoom-btn" onclick="openModal(this)">全螢幕放大</button>
+        </div>
+        <div class="diagram-box">
+          <div class="mermaid">
+mindmap
+  root((POM 期末考答題架構))
+    Q1 十大理論_50%
+      TBL / 訂單贏家與合格者
+      BPR / QFD / VA-VE
+      DFMA / 規模與範疇經濟
+      產能緩衝 / DMAIC / TOC
+    Q2 DMAIC_15%
+      Define -> Measure -> Analyze -> Improve -> Control
+    Q3 七大浪費_15%
+      過量/等待/搬運/加工/庫存/動作/不良
+    Q4 精實供應鏈_15%
+      拉式協同/早期參與/韌性備援
+    Q5 備考與AI_30%
+      拆題->擬稿->對照->留存可查閱紀錄
+    Q6 自評_5%
+      分數區間 + 理論實務與紀錄依據
+          </div>
+        </div>
+      </div>
+
+      <details open>
+        <summary>第 1 題：十項重要理論／觀念模式（50%）</summary>
+        <div class="details-body">
+          <ol>
+            <li><strong>三重基線（Triple Bottom Line）</strong>：兼顧社會、經濟、環境永續，對照立端科技遵循 IEC 62443、歐盟網路韌性法案（CRA）與綠能儲能佈局。</li>
+            <li><strong>訂單贏家與訂單合格者</strong>：「工業級可靠度與資安認證」是進入市場的合格門檻，「快速客製化打樣與極致穩定性」則是勝出的訂單贏家。</li>
+            <li><strong>企業流程再造（BPR）</strong>：對照立端從傳統工業電腦（IPC）轉型網路通訊資安與 Edge AI 的策略重組歷程。</li>
+            <li><strong>品質機能展開（QFD）／品質屋</strong>：將客戶對低延遲、防震、寬溫的需求轉化為硬體架構與水冷散熱設計規格。</li>
+            <li><strong>價值分析與價值工程（VA/VE）</strong>：在直接材料成本佔比 70%～75% 的結構下，維持防火牆級可靠度並精簡成本。</li>
+            <li><strong>製造與裝配設計（DFMA）</strong>：透過底層硬體模組化設計與延遲策略，加速少量多樣訂單的試產與組裝。</li>
+            <li><strong>規模經濟與範疇經濟</strong>：立端透過共用 SMT 產線與彈性設備同時支援電信、網安、智能邊緣三大事業部（BU）的範疇經濟效益。</li>
+            <li><strong>產能利用率與產能緩衝</strong>：高階網安設備需經 24～48 小時高低溫燒機測試，保留產能緩衝以應對物料波動並確保交期。</li>
+            <li><strong>六標準差與 DMAIC / 田口玄一 / 防呆設計</strong>：結合 IQC、IPQC、OQC 及 AOI 光學自動檢測，落實降低變異與零缺點思維。</li>
+            <li><strong>限制理論（TOC）／鼓、緩衝與繩（DBR）</strong>：掌握瓶頸資源、物料齊套率、金額天數及 MRP／JIT／TOC 排程差異。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>第 2 題：六標準差與 DMAIC 方法論（15%）</summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>D（Define，定義）</strong>：界定專案問題、顧客關鍵品質需求與改善目標（如減少 ECO 換線時間或燒機不良率）。</li>
+            <li><strong>M（Measure，衡量）</strong>：蒐集現況基線數據（如一次通過良率 FPY、物料齊套率、缺料停線時數）。</li>
+            <li><strong>A（Analyze，分析）</strong>：運用統計與根因分析找出變異主因（如治具公差、新舊料切換落差）。</li>
+            <li><strong>I（Improve，改善）</strong>：設計並驗證改善對策（如模組化設計、防呆治具、優化批量分割與排程）。</li>
+            <li><strong>C（Control，控制）</strong>：建立標準作業程序（SOP）與持續監控機制（如 IQC/IPQC/OQC 檢驗），確保改善成果穩定維持。</li>
+            <li><strong>思維邏輯</strong>：遵循「先定義問題與量化現況，再找根因對症下藥，最後以制度鎖住成果」的數據驅動閉環邏輯。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>第 3 題：豐田式生產系統七大浪費與 AI 輔助（15%）</summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>七大浪費</strong>：(1) 過度生產、(2) 等待、(3) 搬運、(4) 不當加工、(5) 庫存、(6) 多餘動作、(7) 不良品重工。</li>
+            <li><strong>藉助 AI 輔助工具做法</strong>：請 AI 將七大浪費對照立端工廠場景舉例（如呆滯料對應庫存浪費、缺晶片停線對應等待浪費）；請 AI 出案例題進行辨別練習並糾正盲點；最後產出產線換線整備改善檢核表。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>第 4 題：精實生產與精實供應鏈建立準則（15%）</summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>建立準則</strong>：以顧客需求為起點的拉式節拍協同、消除跨企業資訊與物流浪費、與核心供應商早期共同研發（DFMA／NPI 打樣協作）、透明化庫存與交期，以及建立雙料源與韌性備援機制（因應關稅與記憶體缺料）。</li>
+            <li><strong>AI 應用方式</strong>：利用 AI 模擬原物料漲價或交期延長情境，協助拆解供應商分級策略、安全庫存與經濟訂購量（EOQ）評估步驟，再結合品質認證門檻做決策。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>第 5 題：期末測驗準備過程與學習紀錄留存（30%）</summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>準備過程</strong>：盤點配分與範圍 → 重讀《POM 第2組.pdf》理論與訪談比較 → 分題擬大綱並補齊實務案例 → 繪製心智圖檢視知識串聯 → 模擬作答與精煉字數。</li>
+            <li><strong>AI 扮演角色</strong>：結構梳理助教、理論與實務對照教練、模擬出題考官（並由人工核對報告數據與課本定義）。</li>
+            <li><strong>學習紀錄查閱</strong>：依「課程名稱／日期／題號版本」將提示詞、AI 草稿、人工修訂重點與圖表存於雲端資料夾並建立關鍵字標籤（如 DMAIC、TOC、DFMA），方便日後專案或實習檢索複用。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>第 6 題：本學期學習成果自評分數與依據（5%）</summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>自評分數</strong>：<strong>90 分</strong>（滿分 100 分）。</li>
+            <li><strong>具體依據</strong>：能將 DFMA、TOC、DMAIC、範疇經濟等理論具體對應到立端科技的模組化設計、燒機測試與六大營運挑戰；且善用 AI 輔助整理與繪圖，並能主動對照原始資料修訂與留存完整學習紀錄。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <a href="#top" class="back-top" title="回到頂部">↑</a>
+
+  <!-- 全螢幕圖表放大檢視視窗 -->
+  <div id="diagramModal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-header">
+      <span>雙指縮放或左右拖曳檢視細節</span>
+      <button class="modal-close" onclick="closeModal()">關閉 ✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+
+  <footer>
+    行動版專頁｜點擊任意圖表右上角「放大」可全螢幕雙指縮放檢視
+  </footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      securityLevel: 'loose'
+    });
+
+    function openModal(btn) {
+      const wrap = btn.closest('.diagram-wrap');
+      const svg = wrap.querySelector('svg');
+      if (!svg) return;
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = '';
+      const clone = svg.cloneNode(true);
+      clone.removeAttribute('style');
+      modalBody.appendChild(clone);
+      document.getElementById('diagramModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('diagramModal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
